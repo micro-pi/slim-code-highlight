@@ -1,7 +1,7 @@
 === Slim Code Highlight ===
 Requires at least: 5.9
 Requires PHP: 7.4
-Version: 1.5.1
+Version: 1.6.0
 License: GPL v2 or later
 
 Syntax-highlights code inside `<pre>` blocks with Prism.js — including
@@ -24,8 +24,13 @@ content edits needed. One library only. No bloat.
   shape at render time — the stored post content is never touched
 * Also recognizes `class="console"` blocks and, optionally, `<pre>`
   blocks with no class at all
-* Optional line numbers and a copy-to-clipboard button (Prism's own
-  official plugins)
+* Optional line numbers (Prism's own plugin)
+* A toolbar above each block, always visible (also on phones), with up
+  to three buttons, each toggled on Settings > Code Highlight: "Copy"
+  (Prism's copy-to-clipboard plugin), "Raw" (the code as plain text in a
+  new browser tab) and "Full screen" (the block over the whole window;
+  Esc or the same button closes it). Labels are translated (Russian
+  included)
 * Long blocks (off by default): set a number of lines and any block with
   clearly more lines than that is cut to that many. Choose between a
   "Show all N lines" / "Collapse" button (the cut edge fades out) and a
@@ -44,6 +49,39 @@ content edits needed. One library only. No bloat.
   post/page whose content has a `<pre>` block — never sitewide
 
 == Design notes ==
+
+* **The toolbar is the block's own top border, not a strip added above
+  it.** Prism's default toolbar floats its buttons over the first line of
+  code and hides them until hover, so they cover code and never show on
+  a touch screen. Here the server adds `sch-bar` to each block, the
+  stylesheet gives that block a 2.5rem top border painted with the
+  block's own background (`background-clip: border-box`), and the buttons
+  are laid over that border once the script runs. The room exists from
+  the first paint, so the page does not jump when Prism finishes, and the
+  code's own scroll area starts below the bar, so its scrollbar never sits
+  under a button. Prism's toolbar stylesheet is no longer loaded; the bar
+  and its buttons are styled in `assets/style.css`, with every property
+  set, since themes style plain buttons.
+* **The bar's text color comes from the code itself.** `toolbar.js` reads
+  the computed text color of the `<code>` element after highlighting and
+  passes it to the bar as `--sch-bar-fg`, so the buttons read well on a
+  dark theme and a light one without a color table per theme.
+* **Copy labels go on `<body>` as `data-prismjs-copy*` attributes.** The
+  copy plugin looks for them on the block and every element above it, so
+  one set of attributes, written by `toolbar.js` from translated strings,
+  covers every block on the page.
+* **"Raw" opens a `text/plain;charset=utf-8` blob.** No server round trip
+  and no extra endpoint, and the explicit charset keeps Cyrillic comments
+  readable in the new tab.
+* **"Full screen" is a CSS overlay plus the browser's own full screen
+  where it exists.** The overlay alone works everywhere, including iPhone
+  Safari, which refuses full screen for anything but video; where the
+  Fullscreen API is available it also hides the browser's tabs and
+  address bar. Leaving either one (Esc, the button) closes both. A long
+  block that is cut shows in full there and is cut again on close.
+* **`collapse.js` counts padding and border only for border-box blocks.**
+  With the bar as a top border, adding the border to a `content-box`
+  block's `max-height` would have shown about two extra lines.
 
 * **Long blocks are cut by the server and refined by a script, so the page
   does not jump.** The line count comes from the saved block, and the

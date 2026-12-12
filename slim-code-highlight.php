@@ -3,7 +3,7 @@
  * Plugin Name: Slim Code Highlight
  * Plugin URI:  https://github.com/micro-pi/slim-code-highlight
  * Description: Syntax-highlights <pre> code blocks (including the old lang:xxx decode:true markup left over from a previous highlighter plugin) using Prism.js, plus a block-editor Code block with a language picker and a live preview. No bloat.
- * Version:     1.5.1
+ * Version:     1.6.0
  * Requires at least: 5.9
  * Requires PHP: 7.4
  * Author:      MicroPi
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SCH_VERSION', '1.5.1' );
+define( 'SCH_VERSION', '1.6.0' );
 define( 'SCH_FILE', __FILE__ );
 define( 'SCH_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SCH_URL', plugin_dir_url( __FILE__ ) );
@@ -44,6 +44,10 @@ function sch_get_options() {
 		'font_size'    => (int) get_option( 'sch_font_size', 100 ),
 		'line_numbers' => (bool) get_option( 'sch_line_numbers', true ),
 		'copy_button'  => (bool) get_option( 'sch_copy_button', true ),
+		// Opens the code as plain text in a new tab.
+		'raw_button'   => (bool) get_option( 'sch_raw_button', true ),
+		// Shows the block over the whole window.
+		'full_button'  => (bool) get_option( 'sch_full_button', true ),
 		// Off by default: a <pre> with no recognized class could be
 		// genuinely non-code preformatted text (ASCII art, a quoted log
 		// snippet, etc.) — only opt it in deliberately.
@@ -54,6 +58,17 @@ function sch_get_options() {
 		// 'collapse' (a "Show all" button) or 'scroll' (the block scrolls inside itself).
 		'long_mode'    => 'scroll' === get_option( 'sch_long_mode', 'collapse' ) ? 'scroll' : 'collapse',
 	);
+}
+
+/**
+ * @param array|null $options From sch_get_options(); read when omitted.
+ * @return bool Whether code blocks get the toolbar (any of its buttons is on).
+ */
+function sch_has_toolbar( $options = null ) {
+	if ( null === $options ) {
+		$options = sch_get_options();
+	}
+	return $options['copy_button'] || $options['raw_button'] || $options['full_button'];
 }
 
 require_once SCH_PATH . 'includes/class-sch-frontend.php';

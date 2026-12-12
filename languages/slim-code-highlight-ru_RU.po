@@ -222,3 +222,39 @@ msgstr "блок прокручивается внутри себя"
 #: includes/class-sch-settings.php:225
 msgid "A block with more lines than this is cut to that many lines. 0 shows every block in full. A block is only cut when it would hide at least 5 lines."
 msgstr "Блок, в котором строк больше этого числа, обрезается до этого количества строк. 0 — показывать все блоки целиком. Блок обрезается, только если будут скрыты не меньше 5 строк."
+
+#: includes/class-sch-frontend.php
+msgid "Copy"
+msgstr "Копировать"
+
+#: includes/class-sch-frontend.php
+msgid "Copied!"
+msgstr "Скопировано!"
+
+#: includes/class-sch-frontend.php
+msgid "Press Ctrl+C to copy"
+msgstr "Нажмите Ctrl+C, чтобы скопировать"
+
+#: includes/class-sch-frontend.php
+msgid "Raw"
+msgstr "Текст"
+
+#: includes/class-sch-frontend.php
+msgid "Open the code as plain text in a new tab"
+msgstr "Открыть код простым текстом в новой вкладке"
+
+#: includes/class-sch-frontend.php
+msgid "Full screen"
+msgstr "На весь экран"
+
+#: includes/class-sch-frontend.php
+msgid "Exit full screen"
+msgstr "Свернуть"
+
+#: includes/class-sch-settings.php
+msgid "\"Raw\" button: the code as plain text in a new tab"
+msgstr "Кнопка «Текст»: код простым текстом в новой вкладке"
+
+#: includes/class-sch-settings.php
+msgid "\"Full screen\" button"
+msgstr "Кнопка «На весь экран»"

@@ -126,6 +126,11 @@ class SCH_Frontend {
 		if ( $options['line_numbers'] ) {
 			$keep[] = 'line-numbers';
 		}
+		// Room for the toolbar above the code, reserved before the script
+		// builds the bar (see assets/style.css).
+		if ( sch_has_toolbar( $options ) ) {
+			$keep[] = 'sch-bar';
+		}
 
 		// A block much longer than the chosen limit: cut it to that many
 		// lines, with a button (revealed by assets/collapse.js) to open it.
@@ -238,13 +243,38 @@ class SCH_Frontend {
 			wp_enqueue_script( 'sch-prism-line-numbers', "https://cdn.jsdelivr.net/npm/prismjs@" . SCH_PRISM_VERSION . "/plugins/line-numbers/prism-line-numbers.min.js", array( 'sch-prism' ), SCH_PRISM_VERSION, true );
 		}
 
-		if ( $options['copy_button'] ) {
-			wp_enqueue_style( 'sch-prism-toolbar', "https://cdn.jsdelivr.net/npm/prismjs@" . SCH_PRISM_VERSION . "/plugins/toolbar/prism-toolbar.min.css", array(), SCH_PRISM_VERSION );
+		$suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
+
+		/*
+		 * The toolbar: Prism's own toolbar and copy plugins, then
+		 * assets/toolbar.js, which translates the Copy button and adds Raw
+		 * and Full screen. Prism's toolbar stylesheet is not loaded: the
+		 * bar is styled in assets/style.css.
+		 */
+		if ( sch_has_toolbar( $options ) ) {
 			wp_enqueue_script( 'sch-prism-toolbar', "https://cdn.jsdelivr.net/npm/prismjs@" . SCH_PRISM_VERSION . "/plugins/toolbar/prism-toolbar.min.js", array( 'sch-prism' ), SCH_PRISM_VERSION, true );
-			wp_enqueue_script( 'sch-prism-copy', "https://cdn.jsdelivr.net/npm/prismjs@" . SCH_PRISM_VERSION . "/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js", array( 'sch-prism-toolbar' ), SCH_PRISM_VERSION, true );
+			$deps = array( 'sch-prism-toolbar' );
+			if ( $options['copy_button'] ) {
+				wp_enqueue_script( 'sch-prism-copy', "https://cdn.jsdelivr.net/npm/prismjs@" . SCH_PRISM_VERSION . "/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js", array( 'sch-prism-toolbar' ), SCH_PRISM_VERSION, true );
+				$deps[] = 'sch-prism-copy';
+			}
+			wp_enqueue_script( 'sch-toolbar', SCH_URL . "assets/toolbar{$suffix}.js", $deps, SCH_VERSION, true );
+			$config = array(
+				'raw'        => $options['raw_button'],
+				'fullscreen' => $options['full_button'],
+				'labels'     => array(
+					'copy'           => $options['copy_button'] ? __( 'Copy', 'slim-code-highlight' ) : '',
+					'copySuccess'    => __( 'Copied!', 'slim-code-highlight' ),
+					'copyError'      => __( 'Press Ctrl+C to copy', 'slim-code-highlight' ),
+					'raw'            => __( 'Raw', 'slim-code-highlight' ),
+					'rawTitle'       => __( 'Open the code as plain text in a new tab', 'slim-code-highlight' ),
+					'fullscreen'     => __( 'Full screen', 'slim-code-highlight' ),
+					'exitFullscreen' => __( 'Exit full screen', 'slim-code-highlight' ),
+				),
+			);
+			wp_add_inline_script( 'sch-toolbar', 'var schToolbar = ' . wp_json_encode( $config ) . ';', 'before' );
 		}
 
-		$suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
 		if ( $options['max_lines'] > 0 && 'collapse' === $options['long_mode'] ) {
 			wp_enqueue_script( 'slim-code-highlight', SCH_URL . "assets/collapse{$suffix}.js", array(), SCH_VERSION, true );
 		}

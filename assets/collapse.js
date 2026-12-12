@@ -32,6 +32,11 @@
 		if ( ! line ) {
 			line = px( style.fontSize ) * 1.5;
 		}
+		// max-height covers padding and border (the toolbar's bar is the top
+		// border) only when the block is sized as border-box.
+		if ( 'border-box' !== preStyle.boxSizing ) {
+			return Math.round( lines * line );
+		}
 		return Math.round(
 			lines * line + px( preStyle.paddingTop ) + px( preStyle.paddingBottom ) + px( preStyle.borderTopWidth ) + px( preStyle.borderBottomWidth )
 		);

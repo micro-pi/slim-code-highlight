@@ -223,3 +223,39 @@ msgstr ""
 #: assets/editor.js:227
 msgid "Preview"
 msgstr ""
+
+#: includes/class-sch-frontend.php
+msgid "Copy"
+msgstr ""
+
+#: includes/class-sch-frontend.php
+msgid "Copied!"
+msgstr ""
+
+#: includes/class-sch-frontend.php
+msgid "Press Ctrl+C to copy"
+msgstr ""
+
+#: includes/class-sch-frontend.php
+msgid "Raw"
+msgstr ""
+
+#: includes/class-sch-frontend.php
+msgid "Open the code as plain text in a new tab"
+msgstr ""
+
+#: includes/class-sch-frontend.php
+msgid "Full screen"
+msgstr ""
+
+#: includes/class-sch-frontend.php
+msgid "Exit full screen"
+msgstr ""
+
+#: includes/class-sch-settings.php
+msgid "\"Raw\" button: the code as plain text in a new tab"
+msgstr ""
+
+#: includes/class-sch-settings.php
+msgid "\"Full screen\" button"
+msgstr ""

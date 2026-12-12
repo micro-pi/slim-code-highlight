@@ -88,7 +88,7 @@ class SCH_Settings {
 	}
 
 	public function register_settings() {
-		foreach ( array( 'sch_show_post', 'sch_show_page', 'sch_line_numbers', 'sch_copy_button' ) as $name ) {
+		foreach ( array( 'sch_show_post', 'sch_show_page', 'sch_line_numbers', 'sch_copy_button', 'sch_raw_button', 'sch_full_button' ) as $name ) {
 			register_setting( 'sch_settings', $name, array(
 				'type'              => 'boolean',
 				'sanitize_callback' => 'absint',
@@ -235,6 +235,14 @@ class SCH_Settings {
 								<label>
 									<input type="checkbox" name="sch_copy_button" value="1" <?php checked( $options['copy_button'] ); ?>>
 									<?php esc_html_e( 'Copy-to-clipboard button', 'slim-code-highlight' ); ?>
+								</label>
+								<label>
+									<input type="checkbox" name="sch_raw_button" value="1" <?php checked( $options['raw_button'] ); ?>>
+									<?php esc_html_e( '"Raw" button: the code as plain text in a new tab', 'slim-code-highlight' ); ?>
+								</label>
+								<label>
+									<input type="checkbox" name="sch_full_button" value="1" <?php checked( $options['full_button'] ); ?>>
+									<?php esc_html_e( '"Full screen" button', 'slim-code-highlight' ); ?>
 								</label>
 							</td>
 						</tr>

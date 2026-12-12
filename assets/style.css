@@ -78,3 +78,133 @@ pre.sch-long.sch-collapsed::after {
 .sch-toggle[hidden] {
 	display: none;
 }
+
+/*
+ * Toolbar (Copy, Raw, Full screen), replacing Prism's own toolbar
+ * stylesheet. Prism wraps the block in div.code-toolbar and puts the
+ * buttons after it in div.toolbar; Prism's default floats them over the
+ * first line of code, hidden until hover (so never seen on a phone).
+ *
+ * Here the bar is the block's own top border: the server marks the block
+ * with sch-bar, the border is painted with the block's background, and
+ * the buttons are laid over it once the script runs. The room is there
+ * from the first paint, so the page does not jump when the bar appears.
+ */
+pre[class*="language-"].sch-bar {
+	--sch-bar-h: 2.5rem;
+	border-top: var(--sch-bar-h) solid transparent;
+	background-clip: border-box;
+}
+
+/* The scrolling cut (see above) also has to make room for the bar. */
+pre.sch-long.sch-bar {
+	max-height: calc(var(--sch-lines) * 1.5em + 2em + var(--sch-bar-h));
+}
+
+/* No margin, padding or border of its own, so the block's margin passes
+ * through it and its top edge is the block's top edge. */
+div.code-toolbar.code-toolbar {
+	position: relative;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+div.code-toolbar > .toolbar {
+	position: absolute;
+	z-index: 10;
+	top: 0.3em;
+	right: 0.3em;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.4rem;
+}
+
+div.code-toolbar > pre.sch-bar ~ .toolbar {
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 2.5rem;
+	box-sizing: border-box;
+	align-items: center;
+	padding: 0 0.6rem;
+	border-bottom: 1px solid color-mix(in srgb, var(--sch-bar-fg, #ccc) 15%, transparent);
+	overflow: hidden;
+}
+
+div.code-toolbar > .toolbar > .toolbar-item {
+	display: block;
+}
+
+/* Every property set: themes style buttons and button:hover with their
+ * own fonts and colors. */
+div.code-toolbar > .toolbar > .toolbar-item > button,
+div.code-toolbar > .toolbar > .toolbar-item > a,
+div.code-toolbar > .toolbar > .toolbar-item > span {
+	display: block;
+	margin: 0;
+	padding: 0.3rem 0.8rem;
+	border: 1px solid color-mix(in srgb, var(--sch-bar-fg, #ccc) 35%, transparent);
+	border-radius: 4px;
+	background: transparent;
+	box-shadow: none;
+	color: var(--sch-bar-fg, #ccc);
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	font-size: 0.85rem;
+	font-weight: 400;
+	line-height: 1.3;
+	letter-spacing: normal;
+	text-transform: none;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+div.code-toolbar > .toolbar > .toolbar-item > span {
+	cursor: default;
+}
+
+div.code-toolbar > .toolbar > .toolbar-item > button:hover,
+div.code-toolbar > .toolbar > .toolbar-item > button:focus-visible,
+div.code-toolbar > .toolbar > .toolbar-item > a:hover,
+div.code-toolbar > .toolbar > .toolbar-item > a:focus-visible {
+	border-color: var(--sch-bar-fg, #ccc);
+	background: color-mix(in srgb, var(--sch-bar-fg, #ccc) 15%, transparent);
+	color: var(--sch-bar-fg, #ccc);
+}
+
+div.code-toolbar > .toolbar > .toolbar-item > button[data-copy-state="copy-success"],
+div.code-toolbar > .toolbar > .toolbar-item > button[aria-pressed="true"] {
+	border-color: var(--sch-bar-fg, #ccc);
+}
+
+/* Full screen: the block covers the window and scrolls inside itself. */
+html.sch-noscroll {
+	overflow: hidden;
+}
+
+div.code-toolbar.code-toolbar.sch-fullscreen {
+	position: fixed;
+	inset: 0;
+	z-index: 999999;
+	width: auto;
+	height: auto;
+	max-width: none;
+}
+
+div.code-toolbar.sch-fullscreen > pre[class*="language-"] {
+	box-sizing: border-box;
+	height: 100%;
+	max-height: none !important;
+	max-width: none;
+	margin: 0;
+	border-radius: 0;
+	overflow: auto !important;
+}
+
+div.code-toolbar.sch-fullscreen > pre.sch-collapsed::after {
+	display: none;
+}

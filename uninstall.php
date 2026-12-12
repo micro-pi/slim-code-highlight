@@ -11,6 +11,8 @@ $options = array(
 	'sch_font_size',
 	'sch_line_numbers',
 	'sch_copy_button',
+	'sch_raw_button',
+	'sch_full_button',
 	'sch_plain_pre',
 	'sch_max_lines',
 	'sch_long_mode',
